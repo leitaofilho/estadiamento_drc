@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100;400;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,8 +16,23 @@
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --chakra-fonts-body: 'Noto Sans', sans-serif;
+  --chakra-fonts-heading: 'Noto Sans', sans-serif;
+}
+
+/* Melhoria na suavidade das fontes */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Melhor comportamento de scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Transições suaves */
+*, *::before, *::after {
+  transition: all 0.2s ease-in-out;
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   VStack,
   Grid,
@@ -62,6 +62,7 @@ export default function DRCForm() {
   const [isModelLoaded, setIsModelLoaded] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const resultadoRef = useRef<HTMLDivElement | null>(null);
   const toast = useToast();
 
   useEffect(() => {
@@ -190,6 +191,18 @@ export default function DRCForm() {
 
       const finalResult = analyzePatientData(formData, modelResult.probabilities);
       setResultado(finalResult);
+
+      // Adicione este bloco para realizar a rolagem suave
+      setTimeout(() => {
+        if (resultadoRef.current) {
+          if ("scrollIntoView" in resultadoRef.current) {
+            resultadoRef.current.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            } as ScrollIntoViewOptions);
+          }
+        }
+      }, 100);
 
     } catch (error: any) {
       debugLog('DRCForm', 'Erro na predição', {
@@ -461,6 +474,7 @@ export default function DRCForm() {
 
           {resultado && (
             <Box
+              ref={resultadoRef}  /* Adicione esta linha */
               mt={6}
               p={6}
               borderRadius="lg"

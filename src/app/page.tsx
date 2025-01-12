@@ -6,19 +6,50 @@ import DRCForm from './components/DRCForm'
 
 export default function Home() {
   return (
-    <Container maxW="container.md" py={10}>
-      <VStack spacing={8} align="stretch">
-        <Box textAlign="center">
-          <Heading as="h1" size="xl" mb={2}>
-            Calculadora de Estadiamento da DRC
-          </Heading>
-          <Text fontSize="lg" color="gray.600">
-            Avaliação para Doença Renal Crônica
-          </Text>
-        </Box>
+    <Box>
+      {/* Header com gradiente */}
+      <Box
+        w="full"
+        bgGradient="linear(to-r, blue.600, purple.500)"
+        py={16}
+        mb={10}
+      >
+        <Container maxW="container.md">
+          <VStack spacing={4}>
+            <Heading
+              as="h1"
+              size="xl"
+              color="white"
+              fontWeight="bold"
+              textAlign="center"
+            >
+              Calculadora de Estadiamento da DRC
+            </Heading>
+            <VStack spacing={1}>
+              <Text
+                fontSize="2xl"
+                color="whiteAlpha.900"
+                textAlign="center"
+                maxW="container.sm"
+              >
+                Avaliação para Doença Renal Crônica
+              </Text>
+              <Text
+                fontSize="sm"
+                color="whiteAlpha.800"
+                textAlign="center"
+              >
+                ©2025 Jalila Andréa Sampaio Bittencourt e Antonio de Sousa Leitão Filho
+              </Text>
+            </VStack>
+          </VStack>
+        </Container>
+      </Box>
 
+      {/* Conteúdo do formulário */}
+      <Container maxW="container.md" pb={10}>
         <DRCForm />
-      </VStack>
-    </Container>
+      </Container>
+    </Box>
   )
 }
