@@ -1,4 +1,4 @@
-// src/app/utils/modelParameters.ts
+// src/app/utils/modelParameters.ts corrigido
 import { debugLog } from './debug';
 
 // Tipos base
