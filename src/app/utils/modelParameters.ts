@@ -153,7 +153,7 @@ class ModelParameters {
             return JSON.parse(text);
         } catch (error) {
             debugLog('LoadFromNetwork', 'Erro ao parsear JSON', {
-                error: error.message,
+                error: error instanceof Error ? error.message : 'Erro desconhecido',
                 textPreview: text.substring(0, 100)
             });
             throw new Error('Erro ao parsear parâmetros do modelo');
@@ -186,10 +186,10 @@ class ModelParameters {
             this.validateArchitecture(architecture);
             return architecture;
 
-        } catch (error) {
+        } catch (error: unknown) {
             debugLog('RestructureParams', 'Erro ao reestruturar parâmetros', {
-                error: error.message,
-                stack: error.stack
+                error: error instanceof Error ? error.message : String(error),
+                stack: error instanceof Error ? error.stack : 'No stack trace available'
             });
             throw error;
         }
@@ -252,8 +252,8 @@ class ModelParameters {
 
             } catch (error) {
                 debugLog('LoadParameters', 'Erro no carregamento', {
-                    error: error.message,
-                    stack: error.stack
+                    error: error instanceof Error ? error.message : String(error),
+                    stack: error instanceof Error ? error.stack : 'No stack trace available'
                 });
                 this.modelArchitecture = null;
                 reject(error);
@@ -329,8 +329,8 @@ class ModelParameters {
 
         } catch (error) {
             debugLog('LoadFromCache', 'Erro ao carregar do cache', {
-                error: error.message,
-                stack: error.stack
+                error: error instanceof Error ? error.message : String(error),
+                stack: error instanceof Error ? error.stack : 'No stack trace available'
             });
             localStorage.removeItem('modelParameters');
             return false;
@@ -351,7 +351,7 @@ class ModelParameters {
 
         } catch (error) {
             debugLog('CacheParameters', 'Erro ao cachear parâmetros', {
-                error: error.message
+                error: error instanceof Error ? error.message : String(error)
             });
         }
     }
