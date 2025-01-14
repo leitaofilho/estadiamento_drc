@@ -1,0 +1,8 @@
+=== Relatório de Hash para Registro de Software ===
+Data de geração: 14/01/2025 19:17:41
+Algoritmo utilizado: SHA-256
+
+Hash geral do programa (combinação de todos os arquivos):
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+Hash individual dos arquivos:

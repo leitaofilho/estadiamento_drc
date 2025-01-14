@@ -39,7 +39,8 @@ export default function Home() {
                 color="whiteAlpha.800"
                 textAlign="center"
               >
-                ©2025 Jalila Andréa Sampaio Bittencourt e Antonio de Sousa Leitão Filho
+                ©2025 Jalila Andréa Sampaio Bittencourt, Allan Kardec Duailibe Barros Filho, Antonio de Sousa Leitão Filho,
+                Yuri Armin Crispim de Moraes, Naruna Aritana Costa Melo, Margareth Santos Costa Penha e Aline Santana Figueredo
               </Text>
             </VStack>
           </VStack>

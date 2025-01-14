@@ -1,0 +1,17 @@
+=== Relatório de Hash para Registro de Software ===
+Data de geração: 14/01/2025 19:20:53
+Algoritmo utilizado: SHA-256
+
+Hash geral do programa (combinação de todos os arquivos):
+c2d2e150f903d6b4df33054154a5131318f51369e4c57ac85c309538930e0433
+
+Hash individual dos arquivos:
+components/DRCForm.tsx: 3b2bed8d99ce145136b05805a227292cfaa7b862ea8bc5cce47fc13cf9cef2b6
+globals.css: cbfd2ada4675390af8516daec37722e9906c867f22a84454f15a6066f4b7c7ca
+layout.tsx: db78d0b7e4ff290812e4f665727758a7e6f22a4d50eb9d7f32577ff62815f6af
+page.tsx: 489329ff63ad7983fac9b046376ce1d0570422211694898d22b074ff081ad1a4
+theme/index.ts: d095470a0aa9b0ad96301694da5bc0bd784e5cf0695d431be938f17efb4a7da0
+utils/clinicalValidation.ts: 170aba4b33d7616a69966235e9fdcb029f79d997e093175f73349cbb6b571505
+utils/debug.ts: cc83e92b57f3404c6d320812e43d85fd73f1c5242a5951c664b77ce90090e592
+utils/modelInference.ts: a4d96b0d598dd0668bf057479d4be34f908184a3bb430550fce7d55718e19431
+utils/modelParameters.ts: f65a19ff662e182e61f0fc4a4484bbe656c136c579b9dc2e10209b7006b1078c
