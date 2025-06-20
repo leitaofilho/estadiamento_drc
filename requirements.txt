@@ -1,7 +1,4 @@
-# jaliRNA PyTorch Dependencies - Python 3.12 Compatible
-setuptools>=68.0.0
-torch==2.3.1
-numpy>=1.26.0
-scikit-learn>=1.3.0
-pandas>=2.1.0
-joblib>=1.3.0
+# jaliRNA Minimal PyTorch - Optimized for Vercel
+torch==2.3.1 --extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.0
+scikit-learn==1.3.0

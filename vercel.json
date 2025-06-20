@@ -2,15 +2,15 @@
   "functions": {
     "api/predict.py": {
       "maxDuration": 30,
-      "memory": 3008
+      "memory": 1024
     },
     "api/health.py": {
       "maxDuration": 10,
-      "memory": 512
+      "memory": 256
     },
     "api/model-info.py": {
       "maxDuration": 10,
-      "memory": 512
+      "memory": 256
     }
   },
   "headers": [

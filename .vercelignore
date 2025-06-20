@@ -40,10 +40,24 @@ tests/
 docs/
 examples/
 experiments_legacy/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+*.model
+
+# Reduzir tamanho do build - excluir arquivos Python grandes
+src/reports/
+src/data/
+src/experiments/
+../../../src/
 
 # Manter apenas o essencial
 !api/
-!src/
+!src/api/
+!src/model_production/
+!src/modeling/
 !public/
 !package.json
 !next.config.js
