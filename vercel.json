@@ -46,6 +46,7 @@
     "PYTHONPATH": "/var/task:/var/task/api",
     "TORCH_HOME": "/tmp/.torch",
     "OMP_NUM_THREADS": "1",
-    "MKL_NUM_THREADS": "1"
+    "MKL_NUM_THREADS": "1",
+    "SETUPTOOLS_USE_DISTUTILS": "stdlib"
   }
 }
