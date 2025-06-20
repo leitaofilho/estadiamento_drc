@@ -43,16 +43,16 @@ export interface DRCApiResponse {
   error?: string;                   // Erro, se houver
 }
 
-// Configuração da API - Adaptada para Vercel
+// Configuração da API - Externa (Supabase Backend)
 const API_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_DRC_API_URL || '', // Vazio para usar mesma origem no Vercel
+  baseUrl: process.env.NEXT_PUBLIC_DRC_API_URL || 'http://localhost:5000', // URL externa do backend
   endpoints: {
     predict: '/api/predict',
     health: '/api/health',
     info: '/api/model-info'
   },
-  timeout: 25000, // 25 segundos para serverless
-  retries: 2 // Menos retries para evitar timeout
+  timeout: 30000, // 30 segundos para backend externo
+  retries: 3 // Mais retries para conectividade externa
 };
 
 /**

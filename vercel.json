@@ -1,21 +1,7 @@
 {
-  "functions": {
-    "api/predict.py": {
-      "maxDuration": 30,
-      "memory": 1024
-    },
-    "api/health.py": {
-      "maxDuration": 10,
-      "memory": 256
-    },
-    "api/model-info.py": {
-      "maxDuration": 10,
-      "memory": 256
-    }
-  },
   "headers": [
     {
-      "source": "/api/(.*)",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
@@ -28,25 +14,8 @@
         {
           "key": "Access-Control-Allow-Headers",
           "value": "Content-Type, Authorization"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "s-maxage=60, stale-while-revalidate=300"
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    }
-  ],
-  "env": {
-    "PYTHONPATH": "/var/task:/var/task/api",
-    "TORCH_HOME": "/tmp/.torch",
-    "OMP_NUM_THREADS": "1",
-    "MKL_NUM_THREADS": "1",
-    "SETUPTOOLS_USE_DISTUTILS": "stdlib"
-  }
+  ]
 }
