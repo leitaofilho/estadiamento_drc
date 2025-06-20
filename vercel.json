@@ -1,28 +1,4 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "next.config.js",
-      "use": "@vercel/next"
-    },
-    {
-      "src": "api/**/*.py",
-      "use": "@vercel/python",
-      "config": {
-        "maxLambdaSize": "50mb"
-      }
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
-    }
-  ],
   "functions": {
     "api/predict.py": {
       "maxDuration": 30,
@@ -36,10 +12,6 @@
       "maxDuration": 10,
       "memory": 512
     }
-  },
-  "env": {
-    "PYTHONPATH": "/var/task/src:/var/task",
-    "NODE_ENV": "production"
   },
   "headers": [
     {
@@ -62,6 +34,12 @@
           "value": "s-maxage=60, stale-while-revalidate=300"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
     }
   ]
 }

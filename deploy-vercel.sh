@@ -42,7 +42,13 @@ log "Verificando dependências..."
 # Verificar se vercel CLI está instalado
 if ! command -v vercel &> /dev/null; then
     warning "Vercel CLI não encontrado. Instalando..."
-    npm install -g vercel
+    npm install -g vercel@latest
+fi
+
+# Verificar se estamos logados no Vercel
+if ! vercel whoami &> /dev/null; then
+    log "Login necessário no Vercel..."
+    vercel login
 fi
 
 # Verificar se Python está disponível
