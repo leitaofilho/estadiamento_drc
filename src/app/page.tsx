@@ -23,7 +23,7 @@ export default function Home() {
               fontWeight="bold"
               textAlign="center"
             >
-              Calculadora de Estadiamento da DRC
+              Estadiamento e Classificação da DRC
             </Heading>
             <VStack spacing={1}>
               <Text

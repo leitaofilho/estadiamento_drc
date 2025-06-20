@@ -1,0 +1,22 @@
+# jaliRNA Vercel Dependencies - Otimizado para Serverless
+# Versões específicas para máxima compatibilidade
+
+# Core ML/AI
+torch==2.1.0 --index-url https://download.pytorch.org/whl/cpu
+scikit-learn==1.3.2
+pandas==2.1.4
+numpy==1.24.4
+
+# Serialization
+joblib==1.3.2
+
+# Essential only (removed heavy dependencies)
+# Flask removed - using Vercel API Routes
+# matplotlib/seaborn removed - not needed for inference
+# scipy reduced to essentials
+
+# Memory optimizations
+psutil==5.9.6
+
+# JSON handling
+ujson==5.8.0

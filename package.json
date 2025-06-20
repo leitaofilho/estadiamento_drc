@@ -13,13 +13,16 @@
     "@chakra-ui/react": "^2.8.2",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
+    "@eslint/eslintrc": "^3.3.1",
     "framer-motion": "^10.16.16",
     "next": "14.0.4",
+    "papaparse": "^5.5.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.4",
+    "@types/papaparse": "^5.3.15",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.17",
     "@types/tailwindcss": "^3.0.11",
