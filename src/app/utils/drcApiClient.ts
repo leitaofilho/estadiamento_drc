@@ -43,7 +43,7 @@ export interface DRCApiResponse {
   error?: string;                   // Erro, se houver
 }
 
-// Configuração da API - Externa (Supabase Backend)
+// Configuração da API - Externa (Railway Backend)
 const API_CONFIG = {
   baseUrl: process.env.NEXT_PUBLIC_DRC_API_URL || 'http://localhost:5001', // URL externa do backend
   endpoints: {
@@ -54,6 +54,13 @@ const API_CONFIG = {
   timeout: 30000, // 30 segundos para backend externo
   retries: 3 // Mais retries para conectividade externa
 };
+
+// DEBUG: Log da configuração
+console.log('🔧 API CONFIG DEBUG:', {
+  baseUrl: API_CONFIG.baseUrl,
+  env: process.env.NEXT_PUBLIC_DRC_API_URL,
+  healthUrl: `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.health}`
+});
 
 /**
  * Cliente para comunicação com a API DRC
@@ -161,6 +168,15 @@ export class DRCApiClient {
   ): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`;
     let lastError: Error | null = null;
+
+    // DEBUG: Log detalhado da URL
+    console.log('🌐 FAZENDO REQUEST:', {
+      baseUrl: this.baseUrl,
+      endpoint,
+      fullUrl: url,
+      method,
+      attempt: 1
+    });
 
     for (let attempt = 1; attempt <= API_CONFIG.retries; attempt++) {
       try {
