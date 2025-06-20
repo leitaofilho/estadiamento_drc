@@ -51,7 +51,7 @@ const API_CONFIG = {
     health: '/api/health',
     info: '/api/model-info'
   },
-  timeout: 30000, // 30 segundos para backend externo
+  timeout: 60000, // 60 segundos para backend externo (PyTorch precisa de mais tempo)
   retries: 3 // Mais retries para conectividade externa
 };
 
@@ -230,9 +230,34 @@ export class DRCApiClient {
    */
   async checkHealth(): Promise<boolean> {
     try {
-      await this.makeRequest(API_CONFIG.endpoints.health);
-      return true;
-    } catch (error) {
+      // Health check com timeout reduzido para ser mais rápido
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 45000); // 45s para health check
+      
+      const url = `${this.baseUrl}${API_CONFIG.endpoints.health}`;
+      console.log('🔍 Health check URL:', url);
+      
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        signal: controller.signal
+      });
+      
+      clearTimeout(timeoutId);
+      
+      if (response.ok) {
+        const result = await response.json();
+        console.log('✅ Health check sucesso:', result);
+        return true;
+      } else {
+        console.log('❌ Health check falhou - status:', response.status);
+        return false;
+      }
+    } catch (error: any) {
+      console.log('❌ Health check erro:', error.message);
       debugLog('DRCApiClient', 'Health check falhou', { error });
       return false;
     }
