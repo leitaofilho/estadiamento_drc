@@ -1,9 +1,6 @@
-# jaliRNA PyTorch Dependencies - Otimizado para Vercel
-# Versões específicas testadas e funcionais no Vercel
-
-# PyTorch - Versão estável sem suffix (Vercel compatível)
+# jaliRNA PyTorch Dependencies - Vercel Python 3.12
 torch==2.3.1
-scikit-learn==1.3.2
-pandas==2.1.4
-numpy==1.24.4
-joblib==1.3.2
+numpy==1.24.3
+scikit-learn==1.3.0
+pandas==2.0.3
+joblib==1.3.0
