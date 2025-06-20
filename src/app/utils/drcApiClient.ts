@@ -45,7 +45,7 @@ export interface DRCApiResponse {
 
 // Configuração da API - Externa (Supabase Backend)
 const API_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_DRC_API_URL || 'http://localhost:5000', // URL externa do backend
+  baseUrl: process.env.NEXT_PUBLIC_DRC_API_URL || 'http://localhost:5001', // URL externa do backend
   endpoints: {
     predict: '/api/predict',
     health: '/api/health',
