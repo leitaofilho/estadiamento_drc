@@ -1,0 +1,51 @@
+# Vercel ignore file - otimizado para jaliRNA
+
+# Desenvolvimento
+node_modules
+.next
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Arquivos desnecessários para deploy
+README*.md
+DEPLOY*.md
+*.sh
+.git
+.gitignore
+
+# Cache
+.vercel
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Arquivos grandes desnecessários
+tests/
+docs/
+examples/
+experiments_legacy/
+
+# Manter apenas o essencial
+!api/
+!src/
+!public/
+!package.json
+!next.config.js
+!requirements.txt
+!vercel.json

@@ -2,7 +2,7 @@
   "functions": {
     "api/predict.py": {
       "maxDuration": 30,
-      "memory": 1024
+      "memory": 3008
     },
     "api/health.py": {
       "maxDuration": 10,
@@ -41,5 +41,8 @@
       "source": "/api/(.*)",
       "destination": "/api/$1"
     }
-  ]
+  ],
+  "env": {
+    "PYTHONPATH": "/var/task:/var/task/api"
+  }
 }

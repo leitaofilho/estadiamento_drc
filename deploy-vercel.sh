@@ -61,19 +61,20 @@ success "Dependências verificadas"
 # Preparar arquivos para deploy
 log "Preparando arquivos para deploy..."
 
-# Copiar arquivos essenciais do backend
-mkdir -p api/src
-mkdir -p api/src/api
-mkdir -p api/src/model_production
-
-# Copiar API principal
-cp ../../../src/api/prediction_api.py api/src/api/ 2>/dev/null || warning "prediction_api.py não encontrado - usando versão otimizada"
-
-# Copiar modelo e preprocessador
-cp ../../../src/model_production/* api/src/model_production/ 2>/dev/null || warning "Modelos não encontrados - será usado fallback"
-
-# Copiar arquivos de modelagem se existirem
-cp ../../../src/modeling/* api/src/modeling/ 2>/dev/null || mkdir -p api/src/modeling
+# Verificar se API otimizada existe
+if [ -f "api/optimized_prediction_api.py" ]; then
+    success "API otimizada encontrada"
+else
+    warning "API otimizada não encontrada - criando estrutura básica"
+    mkdir -p api/src/api
+    mkdir -p api/src/model_production
+    mkdir -p api/src/modeling
+    
+    # Copiar arquivos se existirem
+    cp ../../../src/api/prediction_api.py api/src/api/ 2>/dev/null || warning "prediction_api.py não encontrado"
+    cp ../../../src/model_production/* api/src/model_production/ 2>/dev/null || warning "Modelos não encontrados"
+    cp ../../../src/modeling/* api/src/modeling/ 2>/dev/null || warning "Arquivos de modelagem não encontrados"
+fi
 
 success "Arquivos preparados"
 

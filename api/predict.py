@@ -10,9 +10,10 @@ import sys
 import os
 import io
 
-# Adicionar path do projeto
+# Adicionar path do projeto para Vercel
 project_root = os.path.join(os.path.dirname(__file__), '..', '..', '..')
-sys.path.append(os.path.join(project_root, 'src'))
+sys.path.insert(0, os.path.join(project_root, 'src'))
+sys.path.insert(0, '/var/task')  # Vercel specific path
 
 # Cache global para o modelo (reutilização entre invocações)
 _cached_api = None
@@ -22,11 +23,19 @@ def get_or_create_api():
     global _cached_api
     if _cached_api is None:
         try:
-            from api.prediction_api import DRCPredictionAPI
-            _cached_api = DRCPredictionAPI()
-            print("✅ jaliRNA API inicializada e cached")
+            # Tentar importar API otimizada primeiro
+            try:
+                from optimized_prediction_api import OptimizedDRCPredictionAPI
+                _cached_api = OptimizedDRCPredictionAPI()
+                print("✅ jaliRNA API otimizada inicializada e cached")
+            except ImportError:
+                # Fallback para API original
+                from api.prediction_api import DRCPredictionAPI
+                _cached_api = DRCPredictionAPI()
+                print("✅ jaliRNA API padrão inicializada e cached")
         except Exception as e:
             print(f"❌ Erro ao inicializar API: {e}")
+            print(f"Traceback: {e.__class__.__name__}: {str(e)}")
             _cached_api = None
     return _cached_api
 
